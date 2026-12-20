@@ -22,7 +22,11 @@ await sharp(logo).resize(32, 32).png().toFile(path.join(brand, 'favicon-32.png')
 await sharp(logo).resize(48, 48).png().toFile(path.join(brand, 'favicon-48.png'));
 await sharp(logo).resize(180, 180).flatten({ background: '#011F36' }).png().toFile(path.join(brand, 'apple-touch-icon.png'));
 
-// Social share card: the logo, the name and the descriptor on the logo's navy, with its teal band. No other claims.
+// Social share card: the logo, the name, the descriptor and the slogan on the logo's navy, with its teal band.
+// The number of tools is counted from src/data/plans.json, as on the pages, so it can't go out of date.
+const plans = JSON.parse(await readFile(path.join(root, 'src', 'data', 'plans.json'), 'utf8'));
+const toolCount = plans.groups.flatMap((group) => group.tools).length;
+if (toolCount < 10) throw new Error(`share card: only ${toolCount} tools counted in plans.json`);
 const logoData = `data:image/png;base64,${logo.toString('base64')}`;
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
@@ -34,8 +38,8 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <image href="${logoData}" x="96" y="150" width="250" height="250"/>
   <text x="400" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="104" font-weight="800" fill="#FFFFFF" letter-spacing="-3">Nexa<tspan fill="#3FD6C4">Scan</tspan></text>
   <text x="406" y="342" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="600" fill="#BFD3E2">AI Scan, Edit &amp; Redact</text>
-  <text x="96" y="476" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">Not just a scanner. Your AI document studio.</text>
-  <text x="96" y="522" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="500" fill="#A9C0D0">24 tools · 3 on-device AI models · Your documents never uploaded</text>
+  <text x="96" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Your device, your files, <tspan fill="#3FD6C4">your privacy.</tspan></text>
+  <text x="96" y="528" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="500" fill="#A9C0D0">${toolCount} tools · Works offline · No account · Your documents never uploaded</text>
 </svg>`;
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(path.join(brand, 'og-image.png'));
 console.log('brand assets written');
