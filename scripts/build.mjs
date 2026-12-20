@@ -307,8 +307,8 @@ function androidStore(rootPrefix) {
   if (config.storeUrl) {
     const href = esc(config.storeUrl);
     const cta = playBadge(rootPrefix, href);
-    return { state: 'live', href, label: 'Get it on Google Play', cta, band: cta, note: '', short: 'For Android phones',
-      sentence: 'Free to download for Android phones on Google Play.' };
+    return { state: 'live', href, label: 'Get it on Google Play', cta, band: cta, note: '', short: 'For Android phones, UK first',
+      sentence: 'On Android, free on Google Play in the United Kingdom first, with more countries to follow.' };
   }
   if (config.testUrl) {
     const web = esc(config.testUrl);
@@ -385,7 +385,7 @@ function downloadVars(rootPrefix) {
     download_heading: live.length ? 'Get NexaScan'
       : stores.some((s) => s.state === 'test') ? 'Try NexaScan now' : 'NexaScan is coming to the App Store and Google Play',
     download_text: live.length === 2
-      ? 'Free to download for iPhone, iPad, Mac and Android. Your AI document studio, from first scan to final share.'
+      ? '<strong>Your device, your files, your privacy.</strong> Free to download for iPhone, iPad, Mac and Android. On Google Play, the UK comes first, with more countries to follow.'
       : apple.state === 'live' && google.state === 'test'
         ? 'Free on the App Store for iPhone, iPad and Mac. On Android, a test version for invited testers.'
         : [...live, ...stores.filter((s) => s.state !== 'live')].map((s) => s.sentence).join(' '),
